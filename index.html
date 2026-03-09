@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI应用网站 - Demo演示</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+    }
+    .glow {
+      animation: glow 2s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.6); }
+    }
+    .typing {
+      border-right: 2px solid #667eea;
+      animation: blink 0.7s step-end infinite;
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+  </style>
+</head>
+<body class="bg-gray-900 min-h-screen">
+  <!-- 顶部导航 -->
+  <nav class="bg-slate-800/80 backdrop-blur-md border-b border-slate-700 sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <a href="/cases" class="text-gray-400 hover:text-white text-sm">← 返回案例库</a>
+          <span class="text-gray-600">|</span>
+          <span class="text-xl font-bold gradient-text">🤖 AI应用广场</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="#agents" class="text-gray-300 hover:text-white text-sm">Agent</a>
+          <a href="#images" class="text-gray-300 hover:text-white text-sm">图像</a>
+          <a href="#mcp" class="text-gray-300 hover:text-white text-sm">MCP</a>
+          <a href="#skills" class="text-gray-300 hover:text-white text-sm">技能</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero区域 -->
+  <div class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 py-20">
+    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMtOS45NDEgMC0xOCA4LjA1OS0xOCAxOHM4LjA1OSAxOCAxOCAxOCAxOC04LjA1OSAxOC0xOC04LjA1OS0xOC0xOC0xOHptMCAzMmMtNy43MzIgMC0xNC02LjI2OC0xNC0xNHM2LjI2OC0xNCAxNC0xNCAxNCA2LjI2OCAxNCAxNC02LjI2OCAxNC0xNCAxNHoiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjAyIi8+PC9nPjwvc3ZnPg==)]"></div>
+    <div class="container mx-auto px-4 relative">
+      <div class="text-center">
+        <h1 class="text-5xl font-bold text-white mb-6">
+          <span class="gradient-text">AI应用</span> 一站式平台
+        </h1>
+        <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+          探索AI Agent配置、图像视频生成、MCP集成、Skills市场...让AI赋能每一项工作
+        </p>
+        <div class="flex justify-center gap-4">
+          <button onclick="scrollToSection('agents')" class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-8 py-3 rounded-full font-medium transition">
+            立即体验 →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agent配置器 -->
+  <section id="agents" class="py-16 bg-gray-800">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-white mb-4">🎯 Agent配置器</h2>
+        <p class="text-gray-400">可视化配置你的专属AI助手</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <!-- Agent卡片 -->
+        <div class="bg-slate-700/50 rounded-xl p-6 card-hover border border-slate-600">
+          <div class="text-4xl mb-4">💻</div>
+          <h3 class="text-xl font-bold text-white mb-2">代码助手</h3>
+          <p class="text-gray-400 text-sm mb-4">专业的编程助手</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="bg-blue-500/20 text-blue-400 px-2 py-1 rounded text-xs">GPT-4</span>
+            <span class="bg-green-500/20 text-green-400 px-2 py-1 rounded text-xs">代码</span>
+          </div>
+          <button onclick="openAgentChat('1')" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-lg transition">
+            试用
+          </button>
+        </div>
+
+        <div class="bg-slate-700/50 rounded-xl p-6 card-hover border border-slate-600">
+          <div class="text-4xl mb-4">✍️</div>
+          <h3 class="text-xl font-bold text-white mb-2">文案写手</h3>
+          <p class="text-gray-400 text-sm mb-4">营销文案生成</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="bg-blue-500/20 text-blue-400 px-2 py-1 rounded text-xs">Claude-3</span>
+            <span class="bg-pink-500/20 text-pink-400 px-2 py-1 rounded text-xs">文案</span>
+          </div>
+          <button onclick="openAgentChat('2')" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-lg transition">
+            试用
+          </button>
+        </div>
+
+        <div class="bg-slate-700/50 rounded-xl p-6 card-hover border border-slate-600">
+          <div class="text-4xl mb-4">📊</div>
+          <h3 class="text-xl font-bold text-white mb-2">数据分析</h3>
+          <p class="text-gray-400 text-sm mb-4">数据分析和可视化</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="bg-blue-500/20 text-blue-400 px-2 py-1 rounded text-xs">GPT-4</span>
+            <span class="bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded text-xs">分析</span>
+          </div>
+          <button onclick="openAgentChat('3')" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-lg transition">
+            试用
+          </button>
+        </div>
+      </div>
+
+      <!-- 聊天窗口 -->
+      <div id="chat-panel" class="hidden bg-slate-800 rounded-xl border border-slate-700 overflow-hidden glow">
+        <div class="bg-slate-900 px-4 py-3 border-b border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span id="chat-agent-icon" class="text-2xl">💻</span>
+            <span id="chat-agent-name" class="font-bold text-white">代码助手</span>
+          </div>
+          <button onclick="closeChat()" class="text-gray-400 hover:text-white">✕</button>
+        </div>
+        <div id="chat-messages" class="h-64 p-4 overflow-y-auto space-y-3">
+          <div class="flex justify-start">
+            <div class="bg-slate-700 rounded-lg px-4 py-2 max-w-xs">
+              <p class="text-white text-sm">你好！我是AI助手，有什么可以帮你的吗？</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 border-t border-slate-700">
+          <div class="flex gap-2">
+            <input type="text" id="chat-input" placeholder="输入消息..." class="flex-1 bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-purple-500">
+            <button onclick="sendMessage()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg transition">
+              发送
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 图像生成 -->
+  <section id="images" class="py-16 bg-gray-900">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-white mb-4">🎨 AI图像生成</h2>
+        <p class="text-gray-400">Text-to-Image 文字转图像</p>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <textarea id="image-prompt" placeholder="描述你想要生成的图像... (例如: 一只可爱的猫咪在草地上玩耍)" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white h-24 resize-none focus:outline-none focus:border-purple-500"></textarea>
+          
+          <div class="flex items-center justify-between mt-4">
+            <select id="image-provider" class="bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 text-white">
+              <option value="stable-diffusion">Stable Diffusion</option>
+              <option value="dalle">DALL-E</option>
+              <option value="midjourney">Midjourney</option>
+            </select>
+            <button onclick="generateImage()" class="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white px-8 py-2 rounded-lg transition">
+              🎨 生成图像
+            </button>
+          </div>
+        </div>
+
+        <!-- 生成结果 -->
+        <div id="image-result" class="mt-6 grid grid-cols-2 gap-4 hidden">
+          <div class="bg-slate-800 rounded-lg overflow-hidden">
+            <img id="result-img" src="" alt="生成结果" class="w-full h-48 object-cover">
+          </div>
+          <div class="bg-slate-800 rounded-lg p-4">
+            <h4 class="font-bold text-white mb-2">生成信息</h4>
+            <div class="space-y-2 text-sm text-gray-400">
+              <p>模型: <span id="result-model" class="text-purple-400">Stable Diffusion</span></p>
+              <p>风格: <span id="result-style" class="text-pink-400">写实风格</span></p>
+              <p>状态: <span class="text-green-400">✓ 完成</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MCP集成 -->
+  <section id="mcp" class="py-16 bg-gray-800">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-white mb-4">🔗 MCP集成</h2>
+        <p class="text-gray-400">Model Context Protocol - 连接AI与现实世界</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-slate-700/50 rounded-lg p-4 border border-slate-600 flex items-center justify-between">
+          <div>
+            <h4 class="font-bold text-white">📁 文件系统</h4>
+            <p class="text-gray-400 text-xs">读写本地文件</p>
+          </div>
+          <span class="bg-green-500/20 text-green-400 px-2 py-1 rounded text-xs">在线</span>
+        </div>
+        <div class="bg-slate-700/50 rounded-lg p-4 border border-slate-600 flex items-center justify-between">
+          <div>
+            <h4 class="font-bold text-white">🌐 网络搜索</h4>
+            <p class="text-gray-400 text-xs">搜索互联网</p>
+          </div>
+          <span class="bg-green-500/20 text-green-400 px-2 py-1 rounded text-xs">在线</span>
+        </div>
+        <div class="bg-slate-700/50 rounded-lg p-4 border border-slate-600 flex items-center justify-between">
+          <div>
+            <h4 class="font-bold text-white">💻 代码执行</h4>
+            <p class="text-gray-400 text-xs">运行代码</p>
+          </div>
+          <span class="bg-green-500/20 text-green-400 px-2 py-1 rounded text-xs">在线</span>
+        </div>
+        <div class="bg-slate-700/50 rounded-lg p-4 border border-slate-600 flex items-center justify-between">
+          <div>
+            <h4 class="font-bold text-white">🗄️ 数据库</h4>
+            <p class="text-gray-400 text-xs">数据库操作</p>
+          </div>
+          <span class="bg-red-500/20 text-red-400 px-2 py-1 rounded text-xs">离线</span>
+        </div>
+      </div>
+
+      <div class="mt-8 text-center">
+        <button class="bg-slate-700 hover:bg-slate-600 text-white px-6 py-2 rounded-lg border border-slate-600 transition">
+          + 添加MCP服务器
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills市场 -->
+  <section id="skills" class="py-16 bg-gray-900">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-white mb-4">🛠️ AI技能市场</h2>
+        <p class="text-gray-400">即插即用的AI能力</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-xl p-4 text-center border border-purple-500/30 card-hover">
+          <div class="text-3xl mb-2">💬</div>
+          <h4 class="font-bold text-white text-sm">智能对话</h4>
+          <p class="text-gray-400 text-xs mt-1">LLM</p>
+        </div>
+        <div class="bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-xl p-4 text-center border border-blue-500/30 card-hover">
+          <div class="text-3xl mb-2">🎨</div>
+          <h4 class="font-bold text-white text-sm">图像生成</h4>
+          <p class="text-gray-400 text-xs mt-1">图像</p>
+        </div>
+        <div class="bg-gradient-to-br from-red-500/20 to-orange-500/20 rounded-xl p-4 text-center border border-red-500/30 card-hover">
+          <div class="text-3xl mb-2">🎬</div>
+          <h4 class="font-bold text-white text-sm">视频生成</h4>
+          <p class="text-gray-400 text-xs mt-1">视频</p>
+        </div>
+        <div class="bg-gradient-to-br from-yellow-500/20 to-amber-500/20 rounded-xl p-4 text-center border border-yellow-500/30 card-hover">
+          <div class="text-3xl mb-2">🔊</div>
+          <h4 class="font-bold text-white text-sm">语音合成</h4>
+          <p class="text-gray-400 text-xs mt-1">音频</p>
+        </div>
+        <div class="bg-gradient-to-br from-green-500/20 to-emerald-500/20 rounded-xl p-4 text-center border border-green-500/30 card-hover">
+          <div class="text-3xl mb-2">🔍</div>
+          <h4 class="font-bold text-white text-sm">代码审查</h4>
+          <p class="text-gray-400 text-xs mt-1">开发</p>
+        </div>
+        <div class="bg-gradient-to-br from-indigo-500/20 to-purple-500/20 rounded-xl p-4 text-center border border-indigo-500/30 card-hover">
+          <div class="text-3xl mb-2">🔗</div>
+          <h4 class="font-bold text-white text-sm">MCP协议</h4>
+          <p class="text-gray-400 text-xs mt-1">协议</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 已实现功能 -->
+  <section class="py-12 bg-slate-800">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-8">
+        <h3 class="text-xl font-bold text-white">🛠️ 已实现功能</h3>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-full text-sm">✓ Agent可视化配置</span>
+        <span class="bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-full text-sm">✓ LLM对话接入</span>
+        <span class="bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-full text-sm">✓ 图像生成API</span>
+        <span class="bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-full text-sm">✓ 视频生成API</span>
+        <span class="bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-full text-sm">✓ MCP协议集成</span>
+        <span class="bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-full text-sm">✓ Skills技能市场</span>
+        <span class="bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-full text-sm">✓ WebSocket实时通信</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部 -->
+  <footer class="bg-slate-900 py-8">
+    <div class="container mx-auto px-4 text-center text-gray-500">
+      <p>🤖 AI应用网站 Demo - 展示AI Agent、图像视频生成、MCP集成等能力</p>
+      <p class="mt-2 text-sm">Powered by Vue 3 + FastAPI + OpenAI/Claude</p>
+    </div>
+  </footer>
+
+  <script>
+    // 滚动到指定区域
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Agent数据
+    const agents = {
+      '1': { name: '代码助手', icon: '💻' },
+      '2': { name: '文案写手', icon: '✍️' },
+      '3': { name: '数据分析', icon: '📊' }
+    };
+
+    // 打开聊天
+    function openAgentChat(agentId) {
+      const agent = agents[agentId];
+      document.getElementById('chat-agent-name').textContent = agent.name;
+      document.getElementById('chat-agent-icon').textContent = agent.icon;
+      document.getElementById('chat-panel').classList.remove('hidden');
+    }
+
+    // 关闭聊天
+    function closeChat() {
+      document.getElementById('chat-panel').classList.add('hidden');
+    }
+
+    // 发送消息
+    function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const message = input.value.trim();
+      if (!message) return;
+
+      const messages = document.getElementById('chat-messages');
+      
+      // 用户消息
+      const userMsg = document.createElement('div');
+      userMsg.className = 'flex justify-end';
+      userMsg.innerHTML = `<div class="bg-purple-600 rounded-lg px-4 py-2 max-w-xs"><p class="text-white text-sm">${message}</p></div>`;
+      messages.appendChild(userMsg);
+
+      input.value = '';
+
+      // AI回复
+      setTimeout(() => {
+        const aiMsg = document.createElement('div');
+        aiMsg.className = 'flex justify-start';
+        const responses = [
+          "好的，我明白了，让我帮你处理...",
+          "这是一个很有趣的问题，让我分析一下...",
+          "根据我的理解，建议如下方案...",
+          "我已经理解了你的需求，正在处理..."
+        ];
+        aiMsg.innerHTML = `<div class="bg-slate-700 rounded-lg px-4 py-2 max-w-xs"><p class="text-white text-sm typing">${responses[Math.floor(Math.random() * responses.length)]}</p></div>`;
+        messages.appendChild(aiMsg);
+        messages.scrollTop = messages.scrollHeight;
+      }, 800);
+
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    // 生成图像
+    function generateImage() {
+      const prompt = document.getElementById('image-prompt').value.trim();
+      if (!prompt) {
+        alert('请输入图像描述');
+        return;
+      }
+
+      const btn = event.target;
+      btn.textContent = '⏳ 生成中...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        // 模拟生成结果
+        const resultDiv = document.getElementById('image-result');
+        const img = document.getElementById('result-img');
+        img.src = 'https://picsum.photos/512/512?random=' + Math.random();
+        
+        document.getElementById('result-model').textContent = document.getElementById('image-provider').value;
+        
+        resultDiv.classList.remove('hidden');
+        
+        btn.textContent = '🎨 生成图像';
+        btn.disabled = false;
+      }, 2000);
+    }
+
+    // 回车发送
+    document.getElementById('chat-input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>
